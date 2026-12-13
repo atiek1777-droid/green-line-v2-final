@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2fa21f">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="الخط الأخضر">
+<meta name="format-detection" content="telephone=no">
+<title>الكاشير — مغسلة الخط الأخضر</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cashier.css">
+</head>
+<body class="cashier">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17l1.5-5.2A2 2 0 0 1 8.4 10.4h7.2a2 2 0 0 1 1.9 1.4L19 17M3 17h18v3H3zM7.5 14h.01M16.5 14h.01M12 3v3M9.5 4.5l1 1M14.5 4.5l-1 1"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+
+<header class="hdr">
+  <img class="logo" src="assets/logo.png" alt="شعار المغسلة" width="74" height="74">
+  <div class="ttl">مغسلة<b>الخط الأخضر</b></div>
+  <div class="user" id="user" hidden><span id="uname"></span><small id="urole"></small><button id="logout">تسجيل الخروج</button></div>
+</header>
+
+<section class="carbar" aria-label="بيانات السيارة">
+  <div class="f"><input id="plate" placeholder="رقم اللوحة" autocomplete="off" autocapitalize="characters" maxlength="20" aria-label="رقم اللوحة"></div>
+  <div class="f"><input id="ctype" placeholder="نوع السيارة (اختياري)" autocomplete="off" maxlength="40" aria-label="نوع السيارة"></div>
+  <div class="sizes" id="sizes" role="group" aria-label="فئة السيارة">
+    <button class="sz" data-s="small" aria-pressed="false">صغيرة</button>
+    <button class="sz" data-s="medium" aria-pressed="false">وسط</button>
+    <button class="sz" data-s="large" aria-pressed="false">كبيرة</button>
+  </div>
+  <div class="loy" id="loy" hidden></div>
+</section>
+
+<main class="work">
+  <nav class="side" aria-label="القائمة الجانبية">
+    <button class="sbtn g" id="b-new"><svg class="ic"><use href="#i-car"/></svg>سيارة جديدة</button>
+    <button class="sbtn b" id="b-search"><svg class="ic"><use href="#i-search"/></svg>بحث</button>
+    <button class="sbtn p" id="b-hist"><svg class="ic"><use href="#i-list"/></svg>سجل العمليات</button>
+    <button class="sbtn o" id="b-rep" hidden><svg class="ic"><use href="#i-chart"/></svg>التقارير</button>
+    <button class="sbtn c" id="b-set" hidden><svg class="ic"><use href="#i-gear"/></svg>الإعدادات</button>
+  </nav>
+  <section class="grid" id="grid" aria-label="الخدمات"><div class="boot"><div class="spin"></div></div></section>
+</main>
+
+<div class="bar">
+  <div class="clock"><svg class="ic" style="width:38px;height:38px"><use href="#i-clock"/></svg><div><b id="ctime">--:--</b><small id="cdate">--/--/----</small></div></div>
+  <div class="total" id="totalBox" role="button" tabindex="0" aria-label="الإجمالي — اضغط لمراجعة الفاتورة"><label>الإجمالي</label><div class="v"><span>ريال</span><b id="total">0.00</b></div></div>
+  <button class="btn r" id="b-clear"><svg class="ic"><use href="#i-trash"/></svg>إلغاء</button>
+  <button class="btn" id="b-print"><svg class="ic"><use href="#i-print"/></svg>طباعة الفاتورة</button>
+</div>
+<footer class="credit"><span>بكل فخر، تم التطوير بواسطة الخبير التقني: عتيق الجذوة | رقم التواصل: 967779339333+ | جميع الحقوق محفوظة ©</span></footer>
+
+<div id="receipt" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/barcode.js"></script>
+<script src="js/cashier.js"></script>
+</body>
+</html>
